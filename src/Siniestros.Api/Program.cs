@@ -20,7 +20,7 @@ builder.Services.AddSwaggerGen(c =>
 });
 
 // DI de capas
-//builder.Services.AddApplication();
+builder.Services.AddApplication();
 builder.Services.AddInfrastructure(builder.Configuration);
 
 var app = builder.Build();

@@ -4,7 +4,9 @@ namespace Siniestros.Domain.Siniestros.ValueObjects;
 
 public sealed class FechaEvento
 {
-    public DateTime Value { get; }
+    public DateTime Value { get; private set; }
+
+    private FechaEvento() { } // <- SOLO EF
 
     private FechaEvento(DateTime value)
     {

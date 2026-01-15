@@ -4,8 +4,10 @@ namespace Siniestros.Domain.Siniestros.ValueObjects;
 
 public sealed class Ubicacion
 {
-    public string Departamento { get; }
-    public string Ciudad { get; }
+    public string Departamento { get; } = default!;
+    public string Ciudad { get; } = default!;
+
+    private Ubicacion() { } // <- SOLO EF
 
     private Ubicacion(string departamento, string ciudad)
     {

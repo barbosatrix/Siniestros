@@ -32,6 +32,8 @@ public sealed class SiniestroConfiguration : IEntityTypeConfiguration<Siniestro>
             owned.Property(p => p.Value)
                 .HasColumnName("FechaHoraEvento")
                 .IsRequired();
+
+            owned.HasIndex(p => p.Value);
         });
 
         builder.OwnsOne(x => x.Ubicacion, owned =>
@@ -45,12 +47,11 @@ public sealed class SiniestroConfiguration : IEntityTypeConfiguration<Siniestro>
                 .HasColumnName("Ciudad")
                 .HasMaxLength(100)
                 .IsRequired();
+
+            owned.HasIndex(p => p.Departamento);
+            owned.HasIndex(p => p.Ciudad);
         });
 
-        // Índices para consultas por filtros (departamento / rango fechas / combinación)
-        builder.HasIndex("Departamento");
-        builder.HasIndex("FechaHoraEvento");
-        builder.HasIndex("Departamento", "FechaHoraEvento");
     }
 }
 

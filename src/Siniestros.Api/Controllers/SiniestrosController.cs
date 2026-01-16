@@ -2,6 +2,9 @@
 using Microsoft.AspNetCore.Mvc;
 using Siniestros.Api.Contracts.Siniestros;
 using Siniestros.Application.Siniestros.Commands.CreateSiniestro;
+using Siniestros.Application.Siniestros.Queries.GetSiniestros;
+using Siniestros.Application.Abstractions.Messaging;
+using Siniestros.Application.Siniestros.Dtos;
 
 namespace Siniestros.Api.Controllers;
 
@@ -51,4 +54,26 @@ public sealed class SiniestrosController : ControllerBase
     [HttpGet("{id:guid}")]
     [ApiExplorerSettings(IgnoreApi = true)]
     public IActionResult GetByIdPlaceholder(Guid id) => Ok();
+
+
+    [HttpGet]
+    [ProducesResponseType(typeof(PagedResult<SiniestroDto>), StatusCodes.Status200OK)]
+    public async Task<IActionResult> Get(
+    [FromQuery] string? departamento,
+    [FromQuery] DateTime? from,
+    [FromQuery] DateTime? to,
+    [FromQuery] int pageNumber = 1,
+    [FromQuery] int pageSize = 10,
+    CancellationToken cancellationToken = default)
+    {
+        var query = new GetSiniestrosQuery(
+            Departamento: departamento,
+            From: from,
+            To: to,
+            PageNumber: pageNumber,
+            PageSize: pageSize);
+
+        var result = await _mediator.Send(query, cancellationToken);
+        return Ok(result);
+    }
 }

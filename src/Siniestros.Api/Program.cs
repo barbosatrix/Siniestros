@@ -1,4 +1,6 @@
 using Microsoft.OpenApi;
+using Siniestros.Api.Middleware;
+
 //using Microsoft.OpenApi.Models;
 using Siniestros.Application;
 using Siniestros.Infrastructure;
@@ -24,6 +26,8 @@ builder.Services.AddApplication();
 builder.Services.AddInfrastructure(builder.Configuration);
 
 var app = builder.Build();
+
+app.UseMiddleware<ExceptionHandlingMiddleware>();
 
 // Middleware pipeline
 if (app.Environment.IsDevelopment())

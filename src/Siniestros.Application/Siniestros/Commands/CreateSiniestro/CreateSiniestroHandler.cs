@@ -23,6 +23,9 @@ public sealed class CreateSiniestroHandler : IRequestHandler<CreateSiniestroComm
         if (string.IsNullOrWhiteSpace(request.Ciudad))
             throw new DomainException("La ciudad es obligatoria.");
 
+        if (request.FechaHoraEvento > DateTime.UtcNow)
+            throw new DomainException("La fecha no puede ser mayor a la actual.");
+
         #endregion
 
         var siniestro = Siniestro.Create(

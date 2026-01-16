@@ -1,9 +1,10 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Siniestros.Domain.Siniestros;
+using Siniestros.Application.Abstractions.Persistence;
 
 namespace Siniestros.Infrastructure.Persistence;
 
-public sealed class SiniestrosDbContext : DbContext
+public sealed class SiniestrosDbContext : DbContext, ISiniestrosReadDbContext
 {
     public SiniestrosDbContext(DbContextOptions<SiniestrosDbContext> options)
         : base(options)

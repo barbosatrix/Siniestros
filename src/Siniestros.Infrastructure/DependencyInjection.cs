@@ -24,6 +24,9 @@ public static class DependencyInjection
         services.AddDbContext<SiniestrosDbContext>(options =>
             options.UseSqlite(connectionString));
 
+        services.AddScoped<ISiniestrosReadDbContext>(sp =>
+            sp.GetRequiredService<SiniestrosDbContext>());
+
         // Repositorio
         services.AddScoped<ISiniestroRepository, SiniestroRepository>();
 

@@ -1,7 +1,5 @@
 using Microsoft.OpenApi;
 using Siniestros.Api.Middleware;
-
-//using Microsoft.OpenApi.Models;
 using Siniestros.Application;
 using Siniestros.Infrastructure;
 

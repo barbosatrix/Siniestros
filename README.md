@@ -84,3 +84,11 @@ CQRS se utiliza para separar lectura y escritura sin sobreingeniería.
 Las consultas usan EF Core directamente para evitar repositorios artificiales.
 
 La validación de inputs HTTP se maneja en la capa Application.
+
+## ❌ Fuera de alcance
+
+Por alcance y tiempo de la prueba, se dejaron fuera:
+- Autenticación y autorización
+- Tests de integración
+- Persistencia productiva (se usa SQLite)
+- Validaciones avanzadas con FluentValidation
